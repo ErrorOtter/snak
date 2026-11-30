@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snak – Danish conversation cards</title>
+<style>
+:root{--bg:#f2f6f8;--card:#fff;--ink:#14232e;--mute:#5d6f7b;--line:#d5dfe5;--blue:#1f4e6b;--red:#c8102e;--tint:#e6eef3;--on:#fff;--c1:#2e7d4f;--c2:#1b7fb8;--c3:#c8102e;--acc:var(--blue)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a21;--card:#17262f;--ink:#e8eff3;--mute:#93a6b2;--line:#2a3d49;--blue:#7fb3d1;--red:#ff6b81;--tint:#1f3340;--on:#0f1a21;--c1:#6fcf97;--c2:#7cc4ee;--c3:#ff6b81}}
+*{box-sizing:border-box}
+body[data-level="1"]{--acc:var(--c1)}body[data-level="2"]{--acc:var(--c2)}body[data-level="3"]{--acc:var(--c3)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font:700 2.4rem/1 Georgia,"Times New Roman",serif;margin:8px 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 20px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.seg{display:flex;gap:6px}
+.seg button{border:1.5px solid var(--c);background:none;color:var(--c);font:inherit;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer}
+.seg button[data-l="1"]{--c:var(--c1)}.seg button[data-l="2"]{--c:var(--c2)}.seg button[data-l="3"]{--c:var(--c3)}
+.seg button[aria-pressed=true]{background:var(--c);color:var(--on)}
+.tog{margin-left:auto;color:var(--mute);font-size:.95rem;display:flex;gap:6px;align-items:center;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:6px;padding:22px 20px;min-height:260px}
+.card h2{font:700 1.7rem/1.2 Georgia,serif;margin:0}
+.en{color:var(--mute);font-size:.92em}
+.hide-en .en{display:none}
+.card h3{font-size:1rem;margin:20px 0 6px;color:var(--acc)}
+.card h3:first-of-type{margin-top:16px}
+.sec{margin-top:22px}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{padding:6px 0;border-bottom:1px solid var(--line)}
+.card li:last-child{border:0}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.words div{background:var(--tint);border-radius:6px;padding:6px 10px}
+.words b{display:block}
+.chal{background:var(--tint);border-radius:6px;padding:10px 12px}
+details{border:1px solid var(--line);border-radius:8px;margin-top:10px}
+summary{padding:12px 14px;cursor:pointer;font-weight:600;color:var(--acc);list-style:none;display:flex;align-items:center;gap:8px;border-radius:8px}
+summary::-webkit-details-marker{display:none}
+summary small{color:var(--mute);font-weight:400}
+summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+details[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details[open]>summary{border-bottom:1px solid var(--line);border-bottom-left-radius:0;border-bottom-right-radius:0}
+summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dbody{padding:8px 14px 12px}
+@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
+.empty{color:var(--mute);padding:40px 0;text-align:center}
+.draw{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:10px;background:var(--acc);color:var(--on);font-weight:700;font-size:1.1rem;font-family:inherit;cursor:pointer}
+.draw:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.count{color:var(--mute);font-size:.9rem;text-align:center;margin-top:10px}
+footer{color:var(--mute);font-size:.85rem;margin-top:28px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Snak</h1>
+<p class="sub">Out of things to say? Draw a card and start talking.</p>
+<div class="bar">
+  <div class="seg" role="group" aria-label="Level" id="seg"></div>
+  <label class="tog"><input type="checkbox" id="en" checked> English</label>
+</div>
+<article class="card" id="card" aria-live="polite"><div class="empty">Choose a level, then draw a card.</div></article>
+<button class="draw" id="draw">Draw a card</button>
+<div class="count" id="count"></div>
+<footer>Danish text should be checked by a native speaker before wider sharing.</footer>
+</main>
+<script>
+// Card format: [topic da, topic en, starters [[da,en]...], words [[da,en]...], follow-ups [[da,en]...], challenge [da,en]]
+const LEVELS={1:"Begynder",2:"Mellem",3:"Øvet"};
+const CARDS={
+1:[
+["Præsenter dig selv","Introduce yourself",[["Hej, jeg hedder …","Hi, my name is …"],["Jeg kommer fra …","I come from …"],["Jeg bor i København.","I live in Copenhagen."]],[["at bo","to live"],["at komme fra","to come from"],["at arbejde","to work"],["at studere","to study"],["et sprog","a language"]],[["Hvad laver du?","What do you do?"],["Hvor længe har du boet i Danmark?","How long have you lived in Denmark?"]],["Find noget, I har til fælles.","Find something you have in common."]],
+["Familie","Family",[["Jeg har en lille familie.","I have a small family."],["Vi er fire i min familie.","There are four of us in my family."],["Jeg har en søster og en bror.","I have a sister and a brother."]],[["mor","mom"],["far","dad"],["søster","sister"],["bror","brother"],["børn","children"],["familie","family"]],[["Har du børn?","Do you have children?"],["Bor din familie i Danmark?","Does your family live in Denmark?"]],["Beskriv ét familiemedlem med tre ord.","Describe one family member in three words."]],
+["Mad og drikke","Food and drink",[["Jeg kan godt lide …","I like …"],["Jeg drikker meget kaffe.","I drink a lot of coffee."],["Jeg spiser ikke kød.","I don't eat meat."]],[["morgenmad","breakfast"],["frokost","lunch"],["aftensmad","dinner"],["lækker","delicious"],["sulten","hungry"]],[["Kan du lide at lave mad?","Do you like cooking?"],["Hvad spiste du til aftensmad i går?","What did you eat for dinner yesterday?"]],["Anbefal en ret til din makker.","Recommend a dish to your partner."]],
+["Vejret","The weather",[["Det regner i dag.","It's raining today."],["Det er koldt i dag, ikke?","It's cold today, isn't it?"]],[["sol","sun"],["regn","rain"],["blæsende","windy"],["varm","warm"],["kold","cold"]],[["Hvilken årstid kan du bedst lide?","Which season do you like best?"],["Hvordan er vejret i dit land?","What is the weather like in your country?"]],["Brug ordet “men” to gange.","Use the word “men” (but) twice."]],
+["Min dag","My daily routine",[["Jeg står op klokken syv.","I get up at seven."],["Jeg cykler på arbejde.","I cycle to work."]],[["at stå op","to get up"],["at cykle","to cycle"],["at sove","to sleep"],["tidlig","early"],["sen","late"]],[["Hvornår står du op?","When do you get up?"],["Hvad laver du om aftenen?","What do you do in the evening?"]],["Sammenlign jeres morgener.","Compare your mornings."]],
+["I byen","Getting around",[["Jeg tager bussen.","I take the bus."],["Jeg cykler det meste af tiden.","I cycle most of the time."],["Jeg går, hvis det ikke er langt.","I walk if it isn't far."]],[["en station","a station"],["en cykel","a bike"],["til venstre","left"],["til højre","right"],["ligeud","straight ahead"]],[["Hvor lang tid tager det?","How long does it take?"],["Hvilket kvarter kan du bedst lide?","Which neighbourhood do you like best?"]],["Forklar vej til et sted i nærheden.","Give directions to a place nearby."]],
+["Weekenden","The weekend",[["I weekenden plejer jeg at …","On weekends I usually …"],["Jeg ser ofte mine venner.","I often see my friends."],["Nogle gange bliver jeg hjemme.","Sometimes I stay at home."]],[["en weekend","a weekend"],["at besøge","to visit"],["at hvile sig","to rest"],["at gå en tur","to go for a walk"],["en ven","a friend"]],[["Hvad skal du lave i weekenden?","What are you doing this weekend?"],["Hvad lavede du sidste weekend?","What did you do last weekend?"]],["Planlæg en tur sammen.","Plan an outing together."]],
+["At lære dansk","Learning Danish",[["Jeg går på sprogskole.","I go to language school."],["Jeg lytter til danske podcasts.","I listen to Danish podcasts."],["Jeg øver mig med venner.","I practise with friends."]],[["udtale","pronunciation"],["et ord","a word"],["at forstå","to understand"],["at tale","to speak"],["langsomt","slowly"]],[["Hvad er det sværeste ved dansk?","What is the hardest thing about Danish?"],["Hvorfor lærer du dansk?","Why are you learning Danish?"]],["Bed hinanden om at gentage noget langsomt.","Ask each other to repeat something slowly."]],
+["Indkøb","Shopping",[["Jeg handler i Netto.","I shop at Netto."],["Jeg handler en gang om ugen.","I shop once a week."],["Jeg køber meget frugt og grønt.","I buy a lot of fruit and vegetables."]],[["en butik","a shop"],["at købe","to buy"],["billig","cheap"],["dyr","expensive"],["en pose","a bag"]],[["Hvad er dyrt i Danmark, synes du?","What do you find expensive in Denmark?"],["Hvad køber du næsten altid?","What do you almost always buy?"]],["Lav en indkøbsliste sammen på dansk.","Make a shopping list together in Danish."]],
+["Kaffe og café","Coffee and cafés",[["Ja, jeg elsker kaffe.","Yes, I love coffee."],["Jeg går ofte på café i weekenden.","I often go to a café on weekends."],["Jeg drikker kaffe med mælk.","I drink coffee with milk."]],[["en kop","a cup"],["en kage","a cake"],["at bestille","to order"],["regningen","the bill"],["en kaffe","a coffee"]],[["Hvilken café kan du bedst lide?","Which café do you like best?"],["Hvad bestiller du normalt?","What do you usually order?"]],["Bestil hos hinanden: “Jeg vil gerne have en kaffe, tak.”","Order from each other: “I would like a coffee, please.”"]],
+["Dyr","Animals",[["Ja, jeg har en kat.","Yes, I have a cat."],["Nej, men jeg vil gerne have en hund.","No, but I would like a dog."],["Jeg er allergisk over for dyr.","I am allergic to animals."]],[["en hund","a dog"],["en kat","a cat"],["et dyr","an animal"],["en fugl","a bird"],["allergisk","allergic"]],[["Hvad hedder den?","What is it called?"],["Hvilket dyr kan du bedst lide?","Which animal do you like best?"]],["Gæt hinandens yndlingsdyr med ja/nej-spørgsmål.","Guess each other's favourite animal with yes/no questions."]],
+["Tøj","Clothes",[["Jeg har en blå trøje på.","I'm wearing a blue sweater."],["Jeg tager en jakke på, når det er koldt.","I put on a jacket when it's cold."],["Jeg bruger meget sort tøj.","I wear a lot of black clothes."]],[["en trøje","a sweater"],["bukser","trousers"],["sko","shoes"],["en jakke","a jacket"],["en hue","a hat"]],[["Hvad tager du på, når det regner?","What do you put on when it rains?"],["Hvad er din yndlingsfarve?","What is your favourite colour?"]],["Beskriv, hvad din makker har på, uden at pege.","Describe what your partner is wearing without pointing."]],
+["Ugens dage","Days of the week",[["Min yndlingsdag er fredag.","My favourite day is Friday."],["Jeg kan godt lide søndag, fordi …","I like Sunday because …"],["Mandag er svær.","Monday is hard."]],[["mandag","Monday"],["fredag","Friday"],["i dag","today"],["i morgen","tomorrow"],["i går","yesterday"]],[["Hvad laver du i morgen?","What are you doing tomorrow?"],["Hvorfor kan du lide den dag?","Why do you like that day?"]],["Sig ugens dage på skift, én hver.","Say the days of the week in turns, one each."]],
+["Hvordan har du det?","How are you?",[["Jeg har det godt, tak.","I'm fine, thanks."],["Jeg er lidt træt.","I'm a little tired."],["Jeg har det fint, og du?","I'm fine, and you?"]],[["træt","tired"],["glad","happy"],["stresset","stressed"],["syg","sick"],["frisk","well, fit"]],[["Har du sovet godt?","Did you sleep well?"],["Hvad gør dig glad?","What makes you happy?"]],["Sig, hvordan du har det, og forklar hvorfor med “fordi”.","Say how you feel and explain why with “fordi”."]],
+["Fødselsdag","Birthdays",[["Jeg har fødselsdag i marts.","My birthday is in March."],["Jeg bliver 30 i år.","I'm turning 30 this year."],["Jeg fejrer det med min familie.","I celebrate it with my family."]],[["en fødselsdag","a birthday"],["en gave","a gift"],["en kage","a cake"],["en måned","a month"],["at ønske","to wish"]],[["Hvordan fejrer du din fødselsdag?","How do you celebrate your birthday?"],["Hvad ønsker du dig?","What do you wish for?"]],["Sig din fødselsdag på dansk, med dato og måned.","Say your birthday in Danish, with date and month."]]
+],
+2:[
+["Arbejde","Work",[["Jeg arbejder som …","I work as …"],["Jeg arbejder i en lille virksomhed.","I work at a small company."],["Jeg studerer, så jeg arbejder ikke lige nu.","I'm studying, so I'm not working right now."]],[["en kollega","a colleague"],["en chef","a boss"],["et møde","a meeting"],["en arbejdsplads","a workplace"],["at have travlt","to be busy"]],[["Hvad kan du bedst lide ved dit arbejde?","What do you like best about your job?"],["Hvordan er arbejdskulturen i dit land?","What is work culture like in your country?"]],["Fortæl om en typisk dag i tre sætninger.","Describe a typical day in three sentences."]],
+["Fritid og hobbyer","Free time and hobbies",[["I min fritid kan jeg godt lide at …","In my free time I like to …"],["Jeg er begyndt at …","I have started to …"]],[["fritid","free time"],["at male","to paint"],["at løbe","to run"],["at strikke","to knit"],["en interesse","an interest"]],[["Hvordan fandt du ud af det?","How did you find out about it?"],["Hvor ofte gør du det?","How often do you do it?"]],["Overbevis din makker om at prøve din hobby.","Convince your partner to try your hobby."]],
+["Rejser","Travel",[["Jeg har været i …","I have been to …"],["Sidste år rejste jeg til …","Last year I travelled to …"],["Jeg har aldrig været i …","I have never been to …"]],[["en rejse","a trip"],["en oplevelse","an experience"],["at flyve","to fly"],["udlandet","abroad"],["et minde","a memory"]],[["Hvor vil du gerne rejse hen næste gang?","Where would you like to go next?"],["Hvad var din bedste rejse?","What was your best trip?"]],["Brug datid i alle jeres svar.","Use the past tense in all your answers."]],
+["Hjemland og Danmark","Home country and Denmark",[["Den største forskel er …","The biggest difference is …"],["I mit land er det anderledes, fordi …","In my country it's different, because …"],["Det, jeg savner mest, er …","What I miss most is …"]],[["at savne","to miss"],["en forskel","a difference"],["en tradition","a tradition"],["et hjemland","a home country"],["at vænne sig til","to get used to"]],[["Hvad overraskede dig mest ved Danmark?","What surprised you most about Denmark?"],["Hvad har du vænnet dig til?","What have you got used to?"]],["Find tre forskelle mellem jeres lande.","Find three differences between your countries."]],
+["Meninger","Opinions",[["Jeg synes, at det er …","I think that it is …"],["Det kommer an på vejret.","It depends on the weather."],["Jeg er enig / uenig.","I agree / disagree."]],[["enig","agree"],["uenig","disagree"],["at mene","to think/believe"],["en grund","a reason"],["måske","maybe"]],[["Hvad er det værste vejr at cykle i?","What is the worst weather to cycle in?"],["Hvorfor synes du det?","Why do you think so?"]],["Vær uenig på en høflig måde mindst én gang.","Disagree politely at least once."]],
+["Bolig","Housing",[["Jeg bor i en lille lejlighed.","I live in a small apartment."],["Jeg bor sammen med …","I live with …"],["Jeg bor til leje på Nørrebro.","I rent a place in Nørrebro."]],[["en lejlighed","an apartment"],["husleje","rent"],["en nabo","a neighbour"],["at flytte","to move"],["et værelse","a room"]],[["Hvad er vigtigt for dig, når du vælger bolig?","What matters to you when choosing a home?"],["Kender du dine naboer?","Do you know your neighbours?"]],["Beskriv din drømmebolig.","Describe your dream home."]],
+["Film, serier og musik","Films, series and music",[["Jeg kan bedst lide komedier.","I like comedies best."],["Jeg lytter mest til …","I mostly listen to …"],["Jeg kan rigtig godt lide … fordi …","I really like … because …"]],[["en film","a film"],["en serie","a series"],["musik","music"],["en koncert","a concert"],["at anbefale","to recommend"]],[["Hvilken serie vil du anbefale?","Which series would you recommend?"],["Hvornår var du sidst til koncert?","When were you last at a concert?"]],["Giv hinanden hver en anbefaling.","Give each other one recommendation."]],
+["Danske traditioner","Danish traditions",[["Jeg kender julefrokost og fastelavn.","I know Christmas lunch and Shrovetide."],["Jeg har prøvet at fejre jul på dansk.","I have tried celebrating Christmas the Danish way."],["Jeg ved ikke så meget om det endnu.","I don't know much about it yet."]],[["hygge","cosiness"],["en fest","a party"],["julefrokost","Christmas lunch"],["fastelavn","Shrovetide"],["at fejre","to celebrate"]],[["Hvad laver I i dit hjemland til jul?","What do you do at Christmas in your home country?"],["Hvad er din yndlingstradition?","What is your favourite tradition?"]],["Fortæl om en tradition fra dit hjemland.","Tell about a tradition from your home country."]],
+["By eller land","City or countryside",[["Jeg vil helst bo i byen, fordi …","I would rather live in the city because …"],["Jeg foretrækker landet, for der er ro.","I prefer the countryside, because it's peaceful there."],["Begge dele har fordele.","Both have advantages."]],[["landet","the countryside"],["ro","peace and quiet"],["en fordel","an advantage"],["en ulempe","a disadvantage"],["at foretrække","to prefer"]],[["Hvad savner du mest ved at bo i byen?","What do you miss most about living in the city?"],["Kunne du bo et andet sted i Danmark?","Could you live somewhere else in Denmark?"]],["Find én fordel og én ulempe ved både by og land.","Find one advantage and one disadvantage of both city and countryside."]],
+["Sundhed og motion","Health and exercise",[["Jeg løber to gange om ugen.","I run twice a week."],["Jeg cykler meget, så det er min motion.","I cycle a lot, so that's my exercise."],["Jeg er ikke så sporty, men jeg går ture.","I'm not very sporty, but I go for walks."]],[["motion","exercise"],["at træne","to work out"],["sund","healthy"],["et fitnesscenter","a gym"],["i form","in shape"]],[["Hvad er din yndlingssport?","What is your favourite sport?"],["Hvad gør du, når du ikke har lyst?","What do you do when you don't feel like it?"]],["Planlæg en fælles gåtur eller træning.","Plan a walk or workout together."]],
+["Venner og fællesskab","Friends and social life",[["Jeg mødte dem gennem arbejdet.","I met them through work."],["Jeg lærte dem at kende på sprogskolen.","I got to know them at language school."],["Jeg kender ikke så mange endnu.","I don't know that many yet."]],[["at møde","to meet"],["at lære at kende","to get to know"],["en bekendt","an acquaintance"],["at invitere","to invite"],["at mødes","to meet up"]],[["Hvordan er det at få nye venner som udlænding?","What is it like making new friends as a foreigner?"],["Hvor plejer I at mødes?","Where do you usually meet?"]],["Inviter hinanden til noget: “Har du lyst til at …?”","Invite each other to something: “Do you feel like …?”"]],
+["Mine sprog","My languages",[["Jeg taler tre sprog.","I speak three languages."],["Mit modersmål er …","My mother tongue is …"],["Jeg forstår lidt svensk.","I understand a little Swedish."]],[["et modersmål","a mother tongue"],["flydende","fluent"],["en accent","an accent"],["at oversætte","to translate"],["tosproget","bilingual"]],[["Hvilket sprog drømmer du på?","Which language do you dream in?"],["Hvilket sprog var sværest at lære?","Which language was hardest to learn?"]],["Lær hinanden ét ord på jeres modersmål.","Teach each other one word in your mother tongue."]],
+["Mad fra mit land","Food from my country",[["En typisk ret fra mit land er …","A typical dish from my country is …"],["Den laves med …","It is made with …"],["Den smager af …","It tastes of …"]],[["en ret","a dish"],["en ingrediens","an ingredient"],["at koge","to boil"],["at stege","to fry"],["at smage","to taste"]],[["Kan man lave den her i Danmark?","Can you make it here in Denmark?"],["Hvornår spiser man den?","When do people eat it?"]],["Forklar opskriften i fire trin med “først”, “så” og “til sidst”.","Explain the recipe in four steps with “først”, “så” and “til sidst”."]],
+["Penge og priser","Money and prices",[["Jeg synes, det er dyrt.","I think it's expensive."],["Det er dyrere end i mit land.","It's more expensive than in my country."],["Lønnen er højere, så det går.","Wages are higher, so it works out."]],[["en pris","a price"],["en løn","a salary"],["at spare","to save"],["dyrere","more expensive"],["billigere","cheaper"]],[["Hvad bruger du flest penge på?","What do you spend most money on?"],["Hvad er det dyreste, du har købt?","What is the most expensive thing you've bought?"]],["Gæt prisen på tre ting, og sammenlign med hinandens gæt.","Guess the price of three things and compare your guesses."]],
+["Skole og barndom","School and childhood",[["Jeg gik i skole i …","I went to school in …"],["Jeg kunne godt lide matematik.","I liked maths."],["Min yndlingslærer hed …","My favourite teacher was called …"]],[["en skole","a school"],["en lærer","a teacher"],["et fag","a subject"],["en barndom","a childhood"],["at lære","to learn"]],[["Hvad var dit yndlingsfag?","What was your favourite subject?"],["Hvad husker du bedst fra din barndom?","What do you remember best from your childhood?"]],["Fortæl et barndomsminde i datid.","Tell a childhood memory in the past tense."]]
+],
+3:[
+["Hvad nu hvis …","What if …",[["Jeg ville rejse rundt i verden.","I would travel around the world."],["Hvis jeg kunne, ville jeg …","If I could, I would …"],["Så ville jeg nok …","Then I would probably …"]],[["hvis","if"],["ville","would"],["kunne","could"],["en drøm","a dream"],["en mulighed","a possibility"]],[["Hvad ville du have gjort anderledes?","What would you have done differently?"],["Hvor ville du helst bo?","Where would you rather live?"]],["Hold “hvis … ville” i gang i tre runder.","Keep “hvis … ville” going for three rounds."]],
+["Danmark og danskere","Denmark and Danes",[["Mit første indtryk var, at …","My first impression was that …"],["Danskere er ofte …, men …","Danes are often …, but …"],["Jeg har lagt mærke til, at …","I've noticed that …"]],[["at lægge mærke til","to notice"],["en fordom","a prejudice"],["høflig","polite"],["reserveret","reserved"],["at føle sig hjemme","to feel at home"]],[["Hvad er sandt og usandt om danskere?","What is true and untrue about Danes?"],["Hvornår følte du dig hjemme første gang?","When did you first feel at home?"]],["Fortæl om en kulturel misforståelse.","Tell about a cultural misunderstanding."]],
+["Klima og bæredygtighed","Climate and sustainability",[["Det er meget vigtigt for mig.","It is very important to me."],["Jeg prøver at …","I try to …"],["Det afhænger af …","It depends on …"]],[["klimaet","the climate"],["bæredygtig","sustainable"],["genbrug","recycling"],["affald","waste"],["en vindmølle","a wind turbine"]],[["Hvad er det sværeste at ændre i hverdagen?","What is the hardest thing to change in daily life?"],["Skal flyrejser være dyrere?","Should flights be more expensive?"]],["Find ét punkt, I er uenige om.","Find one point you disagree on."]],
+["Uddannelse og karriere","Education and career",[["Jeg er uddannet som …","I am trained as …"],["Jeg har læst … på universitetet.","I studied … at university."],["Jeg har en uddannelse inden for …","I have a degree in the field of …"]],[["en uddannelse","an education"],["en karriere","a career"],["erfaring","experience"],["ambitiøs","ambitious"],["at skifte","to switch"]],[["Ville du vælge den samme uddannelse igen?","Would you choose the same education again?"],["Hvad vil du lære næste gang?","What do you want to learn next?"]],["Giv hinanden et karriereråd.","Give each other career advice."]],
+["Fortæl en historie","Tell a story",[["Det var en dag, hvor …","It was a day when …"],["Pludselig skete der noget.","Suddenly something happened."]],[["pludselig","suddenly"],["til sidst","in the end"],["heldigvis","luckily"],["desværre","unfortunately"],["tilfældigt","by chance"]],[["Hvad skete der så?","What happened then?"],["Hvordan havde du det bagefter?","How did you feel afterwards?"]],["Fortæl en historie på fem sætninger. Er den sand eller opdigtet?","Tell a story in five sentences. Is it true or made up?"]],
+["Danske ordsprog","Danish sayings",[["På mit sprog siger man …","In my language people say …"],["Der er et ordsprog, der hedder …","There is a saying that goes …"],["Det betyder, at …","It means that …"]],[["et udtryk","an expression"],["at betyde","to mean"],["bogstavelig","literal"],["billedlig","figurative"],["at tage tyren ved hornene","to take the bull by the horns"],["en hård nød at knække","a hard nut to crack"],["at slå to fluer med ét smæk","to kill two birds with one stone"]],[["Kan du forklare, hvad det betyder?","Can you explain what it means?"],["Hvornår siger man det?","When do people say it?"]],["Brug ét udtryk i en rigtig sætning.","Use one expression in a real sentence."]],
+["Nyheder og samfund","News and society",[["Jeg er meget optaget af …","I am very interested in …"],["Jeg har læst om …","I have read about …"],["På den ene side …, men på den anden side …","On the one hand …, but on the other hand …"]],[["en nyhed","a news item"],["et samfund","a society"],["en debat","a debate"],["et argument","an argument"],["en løsning","a solution"]],[["Hvorfor er det vigtigt for dig?","Why is it important to you?"],["Hvad kunne man gøre ved det?","What could be done about it?"]],["Brug “på den ene side … på den anden side” to gange.","Use “on the one hand … on the other” twice."]],
+["Fremtiden","The future",[["Om fem år håber jeg, at …","In five years I hope that …"],["Jeg regner med at …","I expect to …"],["Måske bor jeg i …","Maybe I will live in …"]],[["fremtiden","the future"],["at håbe","to hope"],["at planlægge","to plan"],["en forandring","a change"],["at slå sig ned","to settle down"]],[["Vil du blive i Danmark?","Do you want to stay in Denmark?"],["Hvad er dit næste store mål?","What is your next big goal?"]],["Lav en plan for næste år sammen.","Make a plan for next year together."]],
+["Arbejdsliv og balance","Work-life balance",[["Jeg synes, danskerne går tidligt hjem.","I think Danes go home early."],["Hos os arbejder man ofte længere.","Where I'm from, people often work longer."],["Balancen er vigtig for mig, fordi …","The balance is important to me because …"]],[["en balance","a balance"],["en arbejdsuge","a working week"],["overarbejde","overtime"],["at holde fri","to take time off"],["stress","stress"]],[["Har du ændret dine vaner, siden du flyttede hertil?","Have you changed your habits since moving here?"],["Hvad er en god arbejdsdag for dig?","What is a good workday for you?"]],["Argumenter i ét minut for en fire-dages arbejdsuge.","Argue for a four-day working week for one minute."]],
+["Teknologi og AI","Technology and AI",[["Jeg bruger telefonen til …","I use my phone for …"],["Jeg er lidt skeptisk over for …","I am a bit sceptical about …"],["Det gør livet nemmere, men …","It makes life easier, but …"]],[["teknologi","technology"],["kunstig intelligens","artificial intelligence"],["skærmtid","screen time"],["privatliv","privacy"],["at afhænge af","to depend on"]],[["Gør teknologi os klogere eller dummere?","Does technology make us smarter or dumber?"],["Hvornår holder du pause fra din telefon?","When do you take a break from your phone?"]],["Find én fordel og én ulempe ved kunstig intelligens.","Find one advantage and one disadvantage of artificial intelligence."]],
+["Kunst og kultur","Art and culture",[["Jeg interesserer mig for …","I'm interested in …"],["Sidst jeg var på museum, så jeg …","The last time I went to a museum, I saw …"],["Jeg kan ikke så godt lide moderne kunst, fordi …","I don't really like modern art, because …"]],[["et museum","a museum"],["en udstilling","an exhibition"],["en forfatter","an author"],["et maleri","a painting"],["et teater","a theatre"]],[["Hvad er det bedste, du har set eller læst for nylig?","What is the best thing you've seen or read recently?"],["Burde kunst støttes af staten?","Should art be supported by the state?"]],["Anbefal ét kulturelt sted i København, og giv en grund.","Recommend one cultural place in Copenhagen and give a reason."]],
+["Velfærd og skat","Welfare and taxes",[["Jeg synes, det er …","I think it is …"],["Det er dyrt, men man får meget for pengene.","It's expensive, but you get a lot for your money."],["I mit land er det anderledes.","In my country it is different."]],[["velfærd","welfare"],["skat","tax"],["sundhedsvæsenet","the healthcare system"],["gratis","free of charge"],["tryghed","security"]],[["Hvad er forskellen i dit hjemland?","What is the difference in your home country?"],["Hvad ville du ændre?","What would you change?"]],["Nævn én fordel og én udfordring ved systemet.","Name one advantage and one challenge of the system."]],
+["Fællesskab i en ny by","Community in a new city",[["Man kan melde sig ind i en forening.","You can join an association."],["Det hjælper at tale med naboerne.","It helps to talk to the neighbours."],["For mig var det sprogklubben.","For me it was the language club."]],[["et fællesskab","a community"],["en forening","an association"],["frivillig","volunteer"],["at melde sig ind","to join"],["ensomhed","loneliness"]],[["Hvad var sværest, da du flyttede hertil?","What was hardest when you moved here?"],["Hvad ville gøre det lettere?","What would make it easier?"]],["Giv hinanden ét konkret forslag til at møde nye mennesker.","Give each other one concrete suggestion for meeting new people."]],
+["Dilemmaer","Dilemmas",[["Jeg ville sige det til min chef.","I would tell my boss."],["Det afhænger af, hvor alvorligt det er.","It depends on how serious it is."],["Jeg ville nok tøve.","I would probably hesitate."]],[["et dilemma","a dilemma"],["ærlighed","honesty"],["en konsekvens","a consequence"],["retfærdig","fair"],["at tøve","to hesitate"]],[["Hvad ville du gøre i min situation?","What would you do in my situation?"],["Er det altid rigtigt at sige sandheden?","Is it always right to tell the truth?"]],["Find på et lille dilemma, og lad din makker svare.","Make up a small dilemma and let your partner answer."]],
+["Sprog og identitet","Language and identity",[["Ja, jeg er mere forsigtig.","Yes, I am more careful."],["Jeg er sjovere på mit eget sprog.","I'm funnier in my own language."],["Det føles som en anden version af mig.","It feels like a different version of me."]],[["identitet","identity"],["en personlighed","a personality"],["at udtrykke sig","to express oneself"],["en accent","an accent"],["at føle sig tryg","to feel safe and comfortable"]],[["Hvilke ord kan du ikke oversætte?","Which words can you not translate?"],["Hvad savner du ved dit modersmål?","What do you miss about your mother tongue?"]],["Del et ord fra dit sprog, der ikke har en god dansk oversættelse.","Share a word from your language with no good Danish translation."]]
+]};
+const OPEN={
+"Præsenter dig selv":["Kan du fortælle lidt om dig selv?","Can you tell me a bit about yourself?"],
+"Familie":["Har du en stor eller lille familie?","Do you have a big or small family?"],
+"Mad og drikke":["Hvilken slags mad og drikke kan du godt lide?","What kind of food and drink do you like?"],
+"Vejret":["Hvordan er vejret i dag?","What's the weather like today?"],
+"Min dag":["Hvordan ser en almindelig dag ud for dig?","What does a normal day look like for you?"],
+"I byen":["Hvordan bevæger du dig rundt i byen?","How do you get around the city?"],
+"Weekenden":["Hvad plejer du at lave i weekenden?","What do you usually do on weekends?"],
+"At lære dansk":["Hvordan lærer du dansk lige nu?","How are you learning Danish right now?"],
+"Arbejde":["Hvad arbejder du med?","What do you work with?"],
+"Fritid og hobbyer":["Hvad laver du, når du har fri?","What do you do when you're off?"],
+"Rejser":["Hvilke lande har du rejst til?","Which countries have you travelled to?"],
+"Hjemland og Danmark":["Hvad er den største forskel mellem Danmark og dit hjemland?","What is the biggest difference between Denmark and your home country?"],
+"Meninger":["Hvad synes du om at cykle i al slags vejr?","What do you think about cycling in all kinds of weather?"],
+"Bolig":["Hvordan bor du lige nu?","How do you live at the moment?"],
+"Film, serier og musik":["Hvilken slags film eller musik kan du bedst lide?","What kind of films or music do you like best?"],
+"Danske traditioner":["Hvilke danske traditioner kender du?","Which Danish traditions do you know?"],
+"Hvad nu hvis …":["Hvad ville du gøre, hvis du kunne holde et år fri?","What would you do if you could take a year off?"],
+"Danmark og danskere":["Hvad var dit første indtryk af danskerne?","What was your first impression of Danes?"],
+"Klima og bæredygtighed":["Hvor vigtigt er klimaet for dig i hverdagen?","How important is the climate to you in everyday life?"],
+"Uddannelse og karriere":["Hvad har du uddannet dig til?","What did you train or study for?"],
+"Fortæl en historie":["Kan du fortælle om en dag, du aldrig glemmer?","Can you tell about a day you'll never forget?"],
+"Danske ordsprog":["Kender du nogen ordsprog på dit eget sprog?","Do you know any sayings in your own language?"],
+"Nyheder og samfund":["Hvad er du mest optaget af i nyhederne lige nu?","What interests you most in the news right now?"],
+"Fremtiden":["Hvor ser du dig selv om fem år?","Where do you see yourself in five years?"],
+"Indkøb":["Hvor handler du ind?","Where do you do your grocery shopping?"],
+"Kaffe og café":["Kan du lide at gå på café?","Do you like going to cafés?"],
+"Dyr":["Har du et kæledyr?","Do you have a pet?"],
+"Tøj":["Hvad har du på i dag?","What are you wearing today?"],
+"Ugens dage":["Hvad er din yndlingsdag på ugen?","What is your favourite day of the week?"],
+"Hvordan har du det?":["Hvordan har du det i dag?","How are you today?"],
+"Fødselsdag":["Hvornår har du fødselsdag?","When is your birthday?"],
+"By eller land":["Vil du helst bo i en by eller på landet?","Would you rather live in a city or in the countryside?"],
+"Sundhed og motion":["Hvordan holder du dig i form?","How do you keep fit?"],
+"Venner og fællesskab":["Hvordan mødte du dine venner her?","How did you meet your friends here?"],
+"Mine sprog":["Hvilke sprog taler du?","Which languages do you speak?"],
+"Mad fra mit land":["Hvad er en typisk ret fra dit land?","What is a typical dish from your country?"],
+"Penge og priser":["Hvad synes du om priserne i Danmark?","What do you think of prices in Denmark?"],
+"Skole og barndom":["Hvordan var din skolegang?","What was your schooling like?"],
+"Arbejdsliv og balance":["Hvordan er balancen mellem arbejde og fritid i Danmark?","How is the balance between work and free time in Denmark?"],
+"Teknologi og AI":["Hvordan bruger du teknologi i hverdagen?","How do you use technology in everyday life?"],
+"Kunst og kultur":["Hvilken slags kunst eller kultur interesserer dig?","What kind of art or culture interests you?"],
+"Velfærd og skat":["Hvad synes du om det danske velfærdssystem?","What do you think of the Danish welfare system?"],
+"Fællesskab i en ny by":["Hvordan finder man fællesskab i en ny by?","How do you find community in a new city?"],
+"Dilemmaer":["Ville du sige fra, hvis du så noget forkert på arbejdet?","Would you speak up if you saw something wrong at work?"],
+"Sprog og identitet":["Føler du dig anderledes, når du taler dansk?","Do you feel different when you speak Danish?"]
+};
+let level=null,deck=[],shown=null;
+const $=id=>document.getElementById(id);
+const seg=$("seg");
+Object.entries(LEVELS).forEach(([k,n])=>{const b=document.createElement("button");b.textContent=n;b.dataset.l=k;b.setAttribute("aria-pressed","false");b.onclick=()=>setLevel(+k);seg.appendChild(b)});
+const pair=([d,e])=>`<span>${d}</span> <span class="en">– ${e}</span>`;
+function setLevel(l){level=l;document.body.dataset.level=l;deck=[];seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.l===l)));draw()}
+function draw(){
+  if(!level)return setLevel(1);
+  if(!deck.length){deck=CARDS[level].map((_,i)=>i).sort(()=>Math.random()-.5);if(deck[0]===shown&&deck.length>1)deck.push(deck.shift())}
+  shown=deck.shift();const c=CARDS[level][shown];
+  $("card").innerHTML=`<h2>${c[0]}</h2><div class="en">${c[1]}</div>
+  <h3>Ask first</h3><div class="chal">${pair(OPEN[c[0]])}</div>
+  <h3>Answer with</h3><ul>${c[2].map(p=>`<li>${pair(p)}</li>`).join("")}</ul>
+  <div class="sec">
+  <details><summary>Useful words <small>${c[3].length}</small></summary><div class="dbody"><div class="words">${c[3].map(w=>`<div><b>${w[0]}</b><span class="en">${w[1]}</span></div>`).join("")}</div></div></details>
+  <details><summary>Keep it going <small>${c[4].length}</small></summary><div class="dbody"><ul>${c[4].map(p=>`<li>${pair(p)}</li>`).join("")}</ul></div></details>
+  <details><summary>Challenge</summary><div class="dbody">${pair(c[5])}</div></details>
+  </div>`;
+  $("count").textContent=`${CARDS[level].length-deck.length} of ${CARDS[level].length} cards drawn`;
+}
+$("draw").onclick=draw;
+$("en").onchange=e=>document.body.classList.toggle("hide-en",!e.target.checked);
+</script>
+</body>
+</html>
