@@ -300,6 +300,8 @@ function draw(){
   $("count").textContent=`${CARDS[level].length-deck.length} of ${CARDS[level].length} cards drawn`;
   $("prog").style.width=((CARDS[level].length-deck.length)/CARDS[level].length*100)+"%";
   const k=$("card");k.classList.remove("pop");void k.offsetWidth;k.classList.add("pop");
+  const top=k.getBoundingClientRect().top;
+  if(top<0)window.scrollTo({top:window.scrollY+top-12,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
 }
 $("per").textContent=`${CARDS[1].length} cards per level`;
 $("draw").onclick=draw;
