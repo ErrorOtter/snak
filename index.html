@@ -43,6 +43,12 @@ h1{margin:0;font:700 1.75rem/1.1 var(--font);display:flex;align-items:center;gap
 .lv[aria-pressed=true] .lv-name{color:var(--c)}
 .lv[aria-pressed=true] .radio{background:var(--c);border-color:var(--c)}
 .lv[aria-pressed=true] .radio::after{opacity:1}
+button,summary,label,a{-webkit-tap-highlight-color:transparent}
+.lv,.draw,summary{touch-action:manipulation}
+.lv:active{transform:scale(.98)}
+.lv{transition:background .15s,border-color .15s,transform .12s}
+summary:active{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+footer a:active{color:var(--ink)}
 .hide-en .en{display:none}
 .en{color:var(--mute);font-size:.92em}
 .card{flex:1 0 280px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 20px 20px}
