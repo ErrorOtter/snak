@@ -11,116 +11,185 @@
 @font-face{font-family:"Noto Sans";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/noto-sans-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Noto Sans";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/noto-sans-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Noto Sans";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/noto-sans-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--font:"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#f7f7f3;--card:#fff;--ink:#1b2a2e;--mute:#5e6e72;--line:#dfe4e3;--track:#d5dce3;--ring:#b8c2c6;--off:#7d8f9b;--on:#fff;--sp:7%;--c1:#2e7d4f;--c2:#1b7fb8;--c3:#c8102e;--acc:var(--c3)}
-@media (prefers-color-scheme:dark){:root{--bg:#262624;--card:#30302e;--ink:#ece9e1;--mute:#a8a69d;--line:#464642;--track:#464642;--ring:#77766e;--off:#77766e;--on:#262624;--sp:13%;--c1:#6fcf97;--c2:#7cc4ee;--c3:#ff6b81}}
+:root{--font:"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#f7f7f3;--card:#fff;--ink:#1b2a2e;--mute:#5e6e72;--line:#dfe4e3;--ring:#b8c2c6;--off:#7d8f9b;--on:#fff;--sp:7%;--c1:#2e7d4f;--c2:#1b7fb8;--c3:#c8102e;--pink:#b8247f;--acc:var(--c3)}
+@media (prefers-color-scheme:dark){:root{--bg:#262624;--card:#30302e;--ink:#ece9e1;--mute:#a8a69d;--line:#464642;--ring:#77766e;--off:#77766e;--on:#262624;--sp:13%;--c1:#6fcf97;--c2:#7cc4ee;--c3:#ff6b81;--pink:#ff8fd0}}
 *{box-sizing:border-box}
 body[data-level="1"]{--acc:var(--c1)}body[data-level="2"]{--acc:var(--c2)}body[data-level="3"]{--acc:var(--c3)}
-body{--soft:color-mix(in srgb,var(--acc) var(--sp),var(--card));margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 var(--font);background:var(--bg)}
-main{max-width:640px;margin:0 auto;padding:clamp(20px,5vh,44px) 16px 18px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+body{--soft:color-mix(in srgb,var(--acc) var(--sp),var(--card));margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 var(--font);background:var(--bg);-webkit-text-size-adjust:100%}
+button,summary,label,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+main{max-width:640px;margin:0 auto;padding:clamp(14px,3vh,32px) 16px 18px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.screen{display:flex;flex-direction:column;flex:1;outline:none}
+.screen[hidden]{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 h1{margin:0;font:700 1.75rem/1.1 var(--font);display:flex;align-items:center;gap:10px}
 .flag{width:28px;height:auto;flex:none}
-.sub{margin:6px 0 0;color:var(--mute);font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.tog{color:var(--ink);font-size:1rem;display:flex;gap:10px;align-items:center;cursor:pointer}
+.logo{display:flex;align-items:center;gap:10px;margin:0;padding:6px 0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.logo:active{opacity:.7}
+.logo:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+button.pill{cursor:pointer;touch-action:manipulation}
+button.pill:active{opacity:.7}
+.xbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.xbtn svg{width:20px;height:20px}
+.hero{margin-top:clamp(20px,4vh,36px);border-radius:28px;padding:26px 22px 24px;background:color-mix(in srgb,var(--acc) 12%,var(--card));overflow:hidden}
+.eyebrow{margin:0;color:var(--acc);font-size:.66rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.hero-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0 8px}
+.hero h2{margin:0;font-size:clamp(2.1rem,10vw,2.9rem);font-weight:800;line-height:1.02;letter-spacing:-.01em}
+.hero svg{width:min(38%,170px);height:auto;flex:none;color:var(--acc)}
+.hero p{margin:0;font-size:1.05rem}
+.step{display:flex;align-items:center;gap:12px;margin:clamp(26px,4.5vh,42px) 0 14px}
+.step b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);font-size:1.05rem;font-weight:700}
+.step h2{margin:0;font-size:1.35rem;font-weight:600}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.topics{display:flex;flex-direction:column;gap:10px}
+.opt{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;transition:background .15s,border-color .15s,transform .12s;touch-action:manipulation}
+.opt:active{transform:scale(.98)}
+.lv{--c:var(--acc);display:flex;flex-direction:column;align-items:flex-start}
+.lv[data-l="1"]{--c:var(--c1)}.lv[data-l="2"]{--c:var(--c2)}.lv[data-l="3"]{--c:var(--c3)}
+.ring{width:24px;height:24px;border-radius:50%;border:2px solid var(--ring);display:block;position:relative;flex:none;transition:background .15s,border-color .15s}
+.ring::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:9px;border:solid var(--on);border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0}
+.lv .ring{margin-bottom:12px}
+.lv-name{font-size:1.05rem;font-weight:600;line-height:1.25}
+.lv-en{margin-top:2px;font-size:.9rem;color:var(--mute)}
+.lv[aria-pressed=true]{background:var(--card);border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.lv[aria-pressed=true] .ring{background:var(--c);border-color:var(--c)}
+.lv[aria-pressed=true] .ring::after,.tp[aria-pressed=true] .ring::after{opacity:1}
+.tp{--tc:var(--c3);display:flex;flex-direction:row;align-items:center;gap:12px;min-height:56px;padding:10px 14px}
+[data-t=intro]{--tc:#e0489f}[data-t=everyday]{--tc:#3f9a63}[data-t=food]{--tc:#e0a823}[data-t=free]{--tc:#3b82d6}[data-t=dk]{--tc:#8b5cc6}
+.tile{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 18%,var(--card))}
+.tile svg{width:19px;height:19px}
+.tp-name{font-size:1.05rem;font-weight:600;line-height:1.25}
+.tp .ring{margin-left:auto}
+.tp[aria-pressed=true]{background:var(--card);border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.tp[aria-pressed=true] .ring{background:var(--acc);border-color:var(--acc)}
+.dock{position:sticky;bottom:0;margin-top:auto;padding:20px 0 12px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.draw{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;padding:0;border:0;border-radius:16px;background:var(--acc);color:var(--on);font-weight:700;font-size:1.1rem;cursor:pointer;transition:transform .12s,filter .12s;touch-action:manipulation}
+.draw:hover{filter:brightness(1.06)}
+.draw:active{transform:scale(.98)}
+.draw svg{width:22px;height:22px}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 16px}
+.tog{display:flex;gap:12px;align-items:center;cursor:pointer;font-size:1rem}
 .sw{appearance:none;-webkit-appearance:none;position:relative;width:40px;height:24px;margin:0;border-radius:12px;background:var(--off);cursor:pointer;transition:background .15s;flex:none}
 .sw::before{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
 .sw::after{content:"";position:absolute;top:6px;left:9px;width:4px;height:7px;border:solid #14232e;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0;transition:transform .15s,opacity .15s}
 .sw:checked{background:var(--c3)}
 .sw:checked::before{transform:translateX(16px)}
 .sw:checked::after{opacity:1;transform:translateX(16px) rotate(45deg)}
-.sw:focus-visible,.lv:focus-visible,.draw:focus-visible,summary:focus-visible,footer a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.lvhead{display:flex;justify-content:space-between;align-items:baseline;margin:clamp(20px,4.5vh,40px) 0 12px}
-.lvhead h2{margin:0;font-size:1rem;font-weight:600}
-.lvhead span{color:var(--mute);font-size:.92rem}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:clamp(16px,3vh,24px)}
-.lv{--c:var(--acc);position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;font:inherit;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
-.lv[data-l="1"]{--c:var(--c1)}.lv[data-l="2"]{--c:var(--c2)}.lv[data-l="3"]{--c:var(--c3)}
-.lv-name{display:block;font-size:1.05rem;font-weight:600;padding-right:26px}
-.lv-en{display:block;margin-top:6px;font-size:.9rem}
-.radio{position:absolute;top:14px;right:14px;width:20px;height:20px;border-radius:50%;border:2px solid var(--ring);transition:background .15s,border-color .15s}
-.radio::after{content:"";position:absolute;left:5px;top:1.5px;width:4px;height:8px;border:solid var(--on);border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0}
-.lv[aria-pressed=true]{background:color-mix(in srgb,var(--c) var(--sp),var(--card));border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
-.lv[aria-pressed=true] .lv-name{color:var(--c)}
-.lv[aria-pressed=true] .radio{background:var(--c);border-color:var(--c)}
-.lv[aria-pressed=true] .radio::after{opacity:1}
-button,summary,label,a{-webkit-tap-highlight-color:transparent}
-.lv,.draw,summary{touch-action:manipulation}
-.lv:active{transform:scale(.98)}
-.lv{transition:background .15s,border-color .15s,transform .12s}
-summary:active{background:color-mix(in srgb,var(--acc) 10%,transparent)}
-footer a:active{color:var(--ink)}
-.hide-en .en{display:none}
-.en{color:var(--mute);font-size:.92em}
-.card{flex:1 0 280px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 20px 20px}
-.card:has(.empty){display:flex;align-items:center;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px 18px 18px;box-shadow:0 14px 32px -16px rgba(27,42,46,.28);outline:none}
 .card.pop{animation:pop .28s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}}
-.empty{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px 0;text-align:center;font-size:1.25rem;font-weight:500}
-.empty p{margin:0}
-.ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--acc)}
-.ico svg{width:26px;height:26px}
-.topic{display:table;margin:0 auto;padding:6px 18px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.topic{display:table;margin:0 auto;padding:6px 18px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.en{color:var(--mute);font-size:.92em}
+.hide-en .card .en{display:none}
 .topic-en{text-align:center;margin-top:8px;font-size:1rem}
-.q{background:var(--soft);border-radius:24px;padding:32px 18px;text-align:center;margin:22px 0 8px}
+.q{background:var(--soft);border-radius:24px;padding:30px 18px;text-align:center;margin:20px 0 8px}
 .qd{font:700 1.9rem/1.2 var(--font)}
 .q .en{margin-top:10px;font-size:1rem}
-.card h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin:26px 4px 10px}
+.card h3{margin:24px 2px 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
 .card ul{list-style:none;margin:0;padding:0}
-.card li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 18px;margin-bottom:10px;font-size:1.1rem}
-.sec{margin-top:24px}
+.card li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:10px}
+.card li>span:first-child{font-weight:600}
+.sec{margin-top:22px}
 details{background:var(--soft);border-radius:16px;margin-top:10px}
-summary{padding:16px 18px;cursor:pointer;font-weight:700;font-size:1.05rem;color:var(--acc);list-style:none;display:flex;align-items:center;gap:10px;border-radius:16px}
+summary{padding:16px 18px;cursor:pointer;font-weight:700;font-size:1.05rem;color:var(--acc);list-style:none;display:flex;align-items:center;gap:10px;border-radius:16px;touch-action:manipulation}
 summary::-webkit-details-marker{display:none}
-summary small{background:var(--card);color:var(--mute);font-weight:600;font-size:.8rem;border-radius:999px;padding:1px 10px}
+summary:active{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+summary small{background:var(--card);color:var(--acc);font-weight:600;font-size:.8rem;border-radius:999px;padding:1px 10px}
 summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
 details[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .dbody{padding:0 14px 14px}
 .dbody li:last-child{margin-bottom:0}
 .words{display:flex;flex-wrap:wrap;gap:8px}
 .words div{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;display:flex;gap:8px;align-items:baseline}
-.draw{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;margin-top:18px;padding:0;border:0;border-radius:16px;background:var(--acc);color:var(--on);font-weight:700;font-size:1.1rem;font-family:inherit;cursor:pointer;transition:transform .12s,filter .12s}
-.draw:hover{filter:brightness(1.06)}
-.draw:active{transform:scale(.98)}
-.draw svg{width:22px;height:22px}
-.prog{height:6px;border-radius:3px;background:var(--track);margin-top:18px;overflow:hidden}
+.again{margin-top:20px}
+.report{margin:22px 0 0;text-align:center;font-size:.9rem}
+.report a{display:inline-block;padding:10px 12px;color:var(--mute);text-underline-offset:3px}
+.report a:hover,.report a:active{color:var(--ink)}
+.ended #again,.ended .prog{display:none}
+.end-box{background:var(--soft);border-radius:24px;padding:30px 18px;text-align:center}
+.end-title{font-size:2rem;font-weight:800;line-height:1.1}
+.end-msg{margin:12px 0 0;font-size:1.05rem;color:var(--mute)}
+.card .step{margin:32px 0 12px}
+.trows{display:flex;flex-direction:column;gap:10px}
+.trow{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px}
+.trow .tp-name{font-weight:600}
+.trow::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg)}
+.startdraw{display:none}
+.ended .startdraw{display:flex}
+.redo{display:none;align-items:center;justify-content:center;width:100%;height:58px;margin-top:18px;border:2px solid var(--ink);border-radius:18px;background:var(--card);color:var(--ink);font-weight:700;font-size:1.1rem;cursor:pointer;touch-action:manipulation}
+.ended .redo{display:flex}
+.redo:active{transform:scale(.98)}
+.redo:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.card .draw{margin-top:28px}
+.ghost{display:flex;align-items:center;justify-content:center;width:100%;height:52px;margin-top:10px;border:1.5px solid var(--line);border-radius:16px;background:none;font-weight:600;cursor:pointer;touch-action:manipulation}
+.ghost:active{transform:scale(.98)}
+.ghost:focus-visible,.trow:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.prog{height:6px;border-radius:3px;background:color-mix(in srgb,var(--acc) 22%,var(--card));margin-top:18px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:3px;transition:width .3s}
-.count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;margin-top:clamp(28px,5vh,44px);color:var(--mute);font-size:.9rem}
-footer p{margin:0}
-footer a{display:inline-block;padding:10px 8px;margin:0 -8px;color:inherit;text-underline-offset:3px}
-footer a:hover{color:var(--ink)}
-footer .dot{margin:0 .6em}
+.sw:focus-visible,.opt:focus-visible,.draw:focus-visible,.xbtn:focus-visible,summary:focus-visible,.report a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.about-hero{margin-top:clamp(20px,4vh,32px);border-radius:28px;padding:34px 24px;background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.about-hero h2{margin:0;font-size:2.3rem;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.about-hero p{margin:14px 0 0;font-size:1.1rem;font-weight:700;line-height:1.45}
+.ab{margin-top:30px}
+.ab-h{display:flex;align-items:center;gap:14px}
+.ab-h h3{margin:0;font-size:1.4rem;font-weight:700;line-height:1.2}
+.dotbox{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.dotbox::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.ab p{margin:14px 0 0;color:var(--mute);font-size:1.05rem;line-height:1.6}
+.ab a{color:var(--ink);text-underline-offset:3px}
+.ab a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
 @media (max-width:520px){
-main{padding-top:12px}
-.seg{gap:8px}
-.lv{padding:12px 10px 10px}
-.lv-name{font-size:.9rem;padding-right:18px}
-.lv-en{font-size:.75rem;margin-top:4px}
-.radio{top:10px;right:8px;width:16px;height:16px}
-.radio::after{left:3.5px;top:1px;width:3px;height:6px}
-.card{padding:20px 14px 14px}
+.levels{gap:8px}.topics{gap:10px}
+.opt{padding:14px 12px}
+.tp{padding:10px 14px}
+.lv-name{font-size:.95rem}.lv-en{font-size:.78rem}
 .qd{font-size:1.6rem}
-.empty{font-size:1.1rem}
+.hero{padding:22px 18px 20px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-level="1">
 <main>
-<header class="top">
-<div><h1><svg class="flag" viewBox="0 0 37 28" role="img" aria-label="Danish flag"><rect width="37" height="28" rx="4" fill="#c8102e"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/></svg><span>Snak</span></h1><p class="sub">Danish conversation cards</p></div>
-<label class="tog">English <input type="checkbox" id="en" class="sw" role="switch" checked></label>
-</header>
-<div class="lvhead"><h2 id="lvl">Choose your level</h2><span id="per"></span></div>
-<div class="seg" role="group" aria-labelledby="lvl" id="seg"></div>
-<article class="card" id="card" aria-live="polite"><div class="empty"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6.5L8 20v-3.5H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path d="M7.5 9h9M7.5 12h6"/></svg></div><p>Choose a level, then draw a card.</p></div></article>
-<button class="draw" id="draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Draw a card</button>
+<section class="screen" id="s1" tabindex="-1" aria-label="Choose level and topic">
+<header class="top"><h1><button class="logo" type="button" aria-label="Snak, back to start"><svg class="flag" viewBox="0 0 37 28" role="img" aria-label="Danish flag"><rect width="37" height="28" rx="4" fill="#c8102e"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/></svg><span>Snak</span></button></h1><button class="pill" id="about" type="button" aria-label="About Snak">About</button></header>
+<div class="hero">
+<p class="eyebrow">Danish conversation cards</p>
+<div class="hero-row"><h2>Let’s talk Danish!</h2><svg viewBox="0 0 220 150" fill="none" aria-hidden="true"><path d="M125 78h42a25 25 0 0 1 0 50h-6l10 14-26-14h-20a25 25 0 0 1 0-50z" fill="currentColor" opacity=".28"/><path d="M55 28h60a36 36 0 0 1 0 72H92l-24 20 4-20H55a36 36 0 0 1 0-72z" fill="currentColor"/><circle cx="62" cy="64" r="5.5" fill="#fff"/><circle cx="85" cy="64" r="5.5" fill="#fff"/><circle cx="108" cy="64" r="5.5" fill="#fff"/><path d="M186 12v24M174 24h24M20 112v20M10 122h20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
+<p>Pick a level and a topic to get talking.</p>
+</div>
+<div class="step"><b>1</b><h2>Choose your level</h2></div>
+<div class="levels" id="levels" role="group" aria-label="Level"></div>
+<div class="step"><b>2</b><h2>Choose a topic</h2></div>
+<div class="topics" id="topics" role="group" aria-label="Topic"></div>
+<div class="dock"><button class="draw" id="go" type="button">Draw a card<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</section>
+<section class="screen" id="s2" tabindex="-1" aria-label="Conversation card" hidden>
+<header class="top"><h1><button class="logo" type="button" aria-label="Snak, back to start"><svg class="flag" viewBox="0 0 37 28" role="img" aria-label="Danish flag"><rect width="37" height="28" rx="4" fill="#c8102e"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/></svg><span>Snak</span></button></h1><button class="xbtn" id="close" type="button" aria-label="Back to level and topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+<div class="row2"><label class="tog"><input type="checkbox" id="en" class="sw" role="switch" checked><span>English</span></label><span class="pill" id="lvpill"></span></div>
+<article class="card" id="card" tabindex="-1" aria-live="polite"></article>
+<button class="draw again" id="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Draw a new card</button>
 <div class="prog"><i id="prog"></i></div>
-<div class="count" id="count"></div>
-<footer>
-<p>Made by ErrorOtter (Ioana A.)<span class="dot" aria-hidden="true">·</span><a href="https://ioana-art.com/" target="_blank" rel="noopener">Portfolio</a></p>
-<p><a href="https://tally.so/r/1W7M6l" target="_blank" rel="noopener">Suggest a card or correction</a></p>
-</footer>
+<button class="draw again startdraw" id="startdraw" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Start drawing</button>
+<p class="report"><a href="https://tally.so/r/1W7M6l" target="_blank" rel="noopener">Spotted a mistake? Tell me</a></p>
+</section>
+<section class="screen" id="s3" tabindex="-1" aria-label="About Snak" hidden>
+<header class="top"><h1><button class="logo" type="button" aria-label="Snak, back to start"><svg class="flag" viewBox="0 0 37 28" role="img" aria-label="Danish flag"><rect width="37" height="28" rx="4" fill="#c8102e"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/></svg><span>Snak</span></button></h1><button class="xbtn" id="closeAbout" type="button" aria-label="Back to start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+<div class="about-hero"><h2>About Snak</h2><p>A little more confidence,<br>one conversation at a time.</p></div>
+<div class="ab"><div class="ab-h"><span class="dotbox" aria-hidden="true"></span><h3>Where it started</h3></div>
+<p>Learning Danish is one thing. Feeling confident enough to speak it is another.</p>
+<p>Having experienced this myself, I wanted to create something simple to help people practise everyday conversations and find their words more easily.</p></div>
+<div class="ab"><div class="ab-h"><span class="dotbox" aria-hidden="true"></span><h3>What is Snak?</h3></div>
+<p>Snak is a free conversation practice tool with topics organised into three difficulty levels, including suggested questions, useful vocabulary and English translations.</p>
+<p>No pressure, no perfect answers. Just a little inspiration to get talking!</p></div>
+<div class="ab"><div class="ab-h"><span class="dotbox" aria-hidden="true"></span><h3>A little about me</h3></div>
+<p>I’m a French-born designer living in Denmark, and Snak is a personal project combining my interest in language learning with my passion for digital design.</p>
+<p>Explore more of my work in my <a href="https://ioana-art.com/" target="_blank" rel="noopener">portfolio</a>.</p></div>
+<div class="ab"><div class="ab-h"><span class="dotbox" aria-hidden="true"></span><h3>Help Snak grow</h3></div>
+<p>Spotted a mistake or have an idea? I’d love your feedback!</p>
+<p><a href="https://tally.so/r/1W7M6l" target="_blank" rel="noopener">Share your feedback →</a></p></div>
+</section>
 </main>
 <script>
 // Card format: [topic da, topic en, starters [[da,en]...], words [[da,en]...], follow-ups [[da,en]...], challenge [da,en]]
@@ -152,7 +221,12 @@ const CARDS={
 ["Hilsner og høflighed","Greetings and manners",[["Jeg siger bare hej.","I just say hi."],["Jeg giver hånd, når jeg møder nogen for første gang.","I shake hands when I meet someone for the first time."],["Man siger ofte tak for sidst.","People often say “tak for sidst” (thanks for last time)."]],[["hej","hi"],["goddag","good day"],["farvel","goodbye"],["tak","thank you"],["velkommen","welcome"],["undskyld","sorry"],["værsgo","here you are"],["ingen årsag","you're welcome"],["god tur","have a good trip"],["held og lykke","good luck"]],[["Hvad siger man på dit sprog?","What do people say in your language?"],["Hvad er den mest høflige sætning, du kender på dansk?","What is the politest sentence you know in Danish?"]],["Hils, sig tak og sig farvel i tre situationer.","Greet, say thanks and say goodbye in three situations."]],
 ["På restaurant","At a restaurant",[["Jeg vil gerne have en pizza.","I would like a pizza."],["Kan jeg få regningen, tak?","Can I have the bill, please?"],["Jeg er vegetar.","I'm a vegetarian."]],[["et menukort","a menu"],["en tjener","a waiter"],["en forret","a starter"],["en hovedret","a main course"],["en dessert","a dessert"],["en tallerken","a plate"],["en gaffel","a fork"],["en kniv","a knife"],["en ske","a spoon"],["en drik","a drink"]],[["Hvad er din yndlingsrestaurant?","What is your favourite restaurant?"],["Spiser du ofte ude?","Do you often eat out?"]],["Spil en restaurant: den ene er tjener, den anden er gæst.","Role-play a restaurant: one is the waiter, the other the guest."]],
 ["Om sommeren","In the summer",[["Jeg cykler og bader i havnen.","I cycle and swim in the harbour."],["Jeg tager på ferie.","I go on holiday."],["Jeg sidder i parken med venner.","I sit in the park with friends."]],[["forår","spring"],["sommer","summer"],["efterår","autumn"],["vinter","winter"],["solskin","sunshine"],["at bade","to swim"],["en park","a park"],["en ferie","a holiday"],["mørkt","dark"],["lyst","light"]],[["Hvad kan du ikke lide ved den danske vinter?","What do you dislike about the Danish winter?"],["Hvad er din yndlingsårstid?","What is your favourite time of year?"]],["Sammenlign to årstider med tre sætninger.","Compare two seasons in three sentences."]],
-["Telefon og beskeder","Phone and messages",[["Jeg skriver mest med min familie.","I text mostly with my family."],["Jeg sender mange beskeder.","I send a lot of messages."],["Jeg ringer til min mor hver søndag.","I call my mum every Sunday."]],[["en telefon","a phone"],["en besked","a message"],["at ringe","to call"],["at skrive","to write"],["et opkald","a call"],["et nummer","a number"],["en mail","an email"],["et billede","a picture"],["at svare","to reply"],["en samtale","a conversation"]],[["Foretrækker du at ringe eller skrive?","Do you prefer calling or texting?"],["Hvor mange beskeder sender du om dagen?","How many messages do you send a day?"]],["Skriv en kort besked sammen på dansk.","Write a short message together in Danish."]]
+["Telefon og beskeder","Phone and messages",[["Jeg skriver mest med min familie.","I text mostly with my family."],["Jeg sender mange beskeder.","I send a lot of messages."],["Jeg ringer til min mor hver søndag.","I call my mum every Sunday."]],[["en telefon","a phone"],["en besked","a message"],["at ringe","to call"],["at skrive","to write"],["et opkald","a call"],["et nummer","a number"],["en mail","an email"],["et billede","a picture"],["at svare","to reply"],["en samtale","a conversation"]],[["Foretrækker du at ringe eller skrive?","Do you prefer calling or texting?"],["Hvor mange beskeder sender du om dagen?","How many messages do you send a day?"]],["Skriv en kort besked sammen på dansk.","Write a short message together in Danish."]],
+["Danmark på kortet","Denmark on the map",[["Jeg kender København og Aarhus.","I know Copenhagen and Aarhus."],["Jeg har været i Odense.","I have been to Odense."],["Jeg vil gerne se Skagen.","I would like to see Skagen."]],[["en by","a city"],["en ø","an island"],["et hav","a sea"],["en bro","a bridge"],["nord","north"],["syd","south"],["øst","east"],["vest","west"],["en kyst","a coast"],["et kort","a map"]],[["Hvad er den smukkeste by, du har set?","What is the most beautiful city you've seen?"],["Hvilken by vil du gerne besøge?","Which city would you like to visit?"]],["Peg på steder på et kort, og sig deres navne.","Point at places on a map and say their names."]],
+["Jul i Danmark","Christmas in Denmark",[["Man pynter juletræet.","People decorate the Christmas tree."],["Man spiser andesteg eller flæskesteg.","People eat roast duck or roast pork."],["Man tænder lys i december.","People light candles in December."]],[["jul","Christmas"],["et juletræ","a Christmas tree"],["en julegave","a Christmas present"],["julemanden","Santa Claus"],["december","December"],["risalamande","Danish rice pudding"],["juleaften","Christmas Eve"],["glædelig jul","merry Christmas"],["en adventskrans","an Advent wreath"],["en snemand","a snowman"]],[["Hvordan fejrer I jul i dit land?","How do you celebrate Christmas in your country?"],["Hvad er din yndlingsjulemad?","What is your favourite Christmas food?"]],["Ønsk hinanden glædelig jul, og nævn tre julegaver.","Wish each other a merry Christmas and name three Christmas presents."]],
+["Hygge","Hygge (cosiness)",[["Hygge er at sidde med venner og drikke kaffe.","Hygge is sitting with friends and drinking coffee."],["Jeg hygger mig med lys og et tæppe.","I have a cosy time with candles and a blanket."],["Hygge er også at være sammen.","Hygge is also being together."]],[["hygge","cosiness"],["at hygge sig","to have a cosy time"],["et stearinlys","a candle"],["et tæppe","a blanket"],["en varm drik","a hot drink"],["hyggelig","cosy"],["afslappet","relaxed"],["en aften","an evening"],["tryg","safe"],["sammen","together"]],[["Hvordan hygger du dig om vinteren?","How do you get cosy in winter?"],["Findes der et ord som hygge på dit sprog?","Is there a word like hygge in your language?"]],["Planlæg en hyggelig aften med tre sætninger.","Plan a cosy evening in three sentences."]],
+["Danske navne","Danish names",[["Jeg kender navnet Søren.","I know the name Søren."],["Mit navn er svært for danskere.","My name is hard for Danes."],["Mange danske efternavne ender på “-sen”.","Many Danish surnames end in “-sen”."]],[["et fornavn","a first name"],["et efternavn","a surname"],["et kælenavn","a nickname"],["et navn","a name"],["at stave","to spell"],["at udtale","to pronounce"],["et bogstav","a letter"],["en betydning","a meaning"],["almindelig","common"],["sjælden","rare"]],[["Hvad betyder dit navn?","What does your name mean?"],["Hvordan staves dit efternavn?","How is your surname spelled?"]],["Stav dit navn højt på dansk.","Spell your name out loud in Danish."]],
+["Dannebrog","The Danish flag",[["Det er rødt med et hvidt kors.","It is red with a white cross."],["Det hedder Dannebrog.","It is called Dannebrog."],["Man flager på fødselsdage.","People fly the flag on birthdays."]],[["et flag","a flag"],["rød","red"],["hvid","white"],["et kors","a cross"],["at flage","to fly the flag"],["et symbol","a symbol"],["en flagstang","a flagpole"],["en fane","a banner"],["et land","a country"],["en højtid","a holiday"]],[["Hvordan ser dit lands flag ud?","What does your country's flag look like?"],["Hvorfor tror du, danskerne bruger flag til fødselsdage?","Why do you think Danes use flags for birthdays?"]],["Beskriv dit lands flag på dansk.","Describe your country's flag in Danish."]]
 ],
 2:[
 ["Arbejde","Work",[["Jeg arbejder som …","I work as …"],["Jeg arbejder i en lille virksomhed.","I work at a small company."],["Jeg studerer, så jeg arbejder ikke lige nu.","I'm studying, so I'm not working right now."]],[["en kollega","a colleague"],["en chef","a boss"],["et møde","a meeting"],["en arbejdsplads","a workplace"],["at have travlt","to be busy"],["en opgave","a task"],["ferie","holiday"],["hjemmearbejde","working from home"],["en deadline","a deadline"],["et samarbejde","a collaboration"]],[["Hvad kan du bedst lide ved dit arbejde?","What do you like best about your job?"],["Hvordan er arbejdskulturen i dit land?","What is work culture like in your country?"]],["Fortæl om en typisk dag i tre sætninger.","Describe a typical day in three sentences."]],
@@ -179,7 +253,13 @@ const CARDS={
 ["Aftaler og planer","Appointments and plans",[["Jeg skal til tandlæge på tirsdag.","I'm going to the dentist on Tuesday."],["Jeg har ikke planer endnu.","I don't have any plans yet."],["Jeg skal mødes med nogle venner.","I'm meeting some friends."]],[["en aftale","an appointment"],["at aflyse","to cancel"],["at udsætte","to postpone"],["en kalender","a calendar"],["ledig","free"],["optaget","busy"],["at bekræfte","to confirm"],["en reservation","a reservation"],["en tid","an appointment slot"],["at passe","to suit"]],[["Aflyser du ofte aftaler?","Do you often cancel plans?"],["Foretrækker du faste planer eller spontanitet?","Do you prefer fixed plans or spontaneity?"]],["Lav en aftale: foreslå dag, tid og sted.","Make a plan: suggest a day, time and place."]],
 ["Humor","Humour",[["Jeg griner af sjove videoer.","I laugh at funny videos."],["Jeg kan godt lide dansk humor.","I like Danish humour."],["Jeg forstår ikke altid humoren på dansk.","I don't always understand the humour in Danish."]],[["at grine","to laugh"],["en joke","a joke"],["en vittighed","a joke"],["tør humor","dry humour"],["ironi","irony"],["at smile","to smile"],["en komiker","a comedian"],["latter","laughter"],["at drille","to tease"],["selvironi","self-irony"]],[["Hvad er det sjoveste, du har oplevet?","What is the funniest thing you've experienced?"],["Hvordan er humor i dit land?","What is humour like in your country?"]],["Fortæl en kort joke eller en sjov historie på dansk.","Tell a short joke or funny story in Danish."]],
 ["Genbrug og pant","Recycling and deposits",[["Jeg sorterer plastik og papir.","I sort plastic and paper."],["Jeg afleverer flasker til pant.","I return bottles for the deposit."],["Jeg køber ofte brugt tøj.","I often buy second-hand clothes."]],[["pant","bottle deposit"],["plastik","plastic"],["papir","paper"],["glas","glass"],["en flaske","a bottle"],["en dåse","a can"],["en genbrugsstation","a recycling centre"],["at sortere","to sort"],["brugt","second-hand"],["restaffald","general waste"]],[["Hvordan fungerer pant i dit land?","How do deposits work in your country?"],["Hvad kunne du gøre bedre?","What could you do better?"]],["Forklar, hvad der skal i hvilken skraldespand.","Explain what goes in which bin."]],
-["Mål og vaner","Goals and habits",[["Jeg vil gerne blive bedre til dansk.","I'd like to get better at Danish."],["Jeg har besluttet at træne mere.","I have decided to exercise more."],["Jeg har ikke nogen mål lige nu.","I don't have any goals right now."]],[["et nytårsforsæt","a New Year's resolution"],["at ændre","to change"],["at lykkes","to succeed"],["at give op","to give up"],["motivation","motivation"],["en udfordring","a challenge"],["fremskridt","progress"],["tålmodighed","patience"],["disciplin","discipline"],["en rutine","a routine"]],[["Hvordan holder du dig motiveret?","How do you stay motivated?"],["Hvad er dit største fremskridt for nylig?","What is your biggest progress lately?"]],["Lav et lille mål for ugen sammen.","Set a small goal for the week together."]]
+["Mål og vaner","Goals and habits",[["Jeg vil gerne blive bedre til dansk.","I'd like to get better at Danish."],["Jeg har besluttet at træne mere.","I have decided to exercise more."],["Jeg har ikke nogen mål lige nu.","I don't have any goals right now."]],[["et nytårsforsæt","a New Year's resolution"],["at ændre","to change"],["at lykkes","to succeed"],["at give op","to give up"],["motivation","motivation"],["en udfordring","a challenge"],["fremskridt","progress"],["tålmodighed","patience"],["disciplin","discipline"],["en rutine","a routine"]],[["Hvordan holder du dig motiveret?","How do you stay motivated?"],["Hvad er dit største fremskridt for nylig?","What is your biggest progress lately?"]],["Lav et lille mål for ugen sammen.","Set a small goal for the week together."]],
+["Natur og friluftsliv","Nature and outdoors",[["Jeg tager til stranden.","I go to the beach."],["Jeg cykler til skoven.","I cycle to the forest."],["Jeg kan godt lide at gå tur ved vandet.","I like going for walks by the water."]],[["en skov","a forest"],["en strand","a beach"],["en sø","a lake"],["en fjord","a fjord"],["en klit","a dune"],["et hav","a sea"],["at vandre","to hike"],["en shelter","a shelter (basic outdoor hut)"],["at overnatte","to stay overnight"],["frisk luft","fresh air"]],[["Hvilken natur savner du?","Which nature do you miss?"],["Har du overnattet i en shelter?","Have you stayed overnight in a shelter?"]],["Planlæg en dagstur i naturen med fem sætninger.","Plan a day trip in nature in five sentences."]],
+["Nyt i Danmark","New in Denmark",[["Alle de digitale ting, som MitID.","All the digital things, like MitID."],["Jeg skulle have et CPR-nummer.","I needed a CPR number."],["Jeg forstod ikke reglerne for pant.","I didn't understand the deposit rules."]],[["et CPR-nummer","a personal ID number"],["MitID","Danish digital ID"],["en kommune","a municipality"],["en borger","a citizen"],["et sundhedskort","a health card"],["en opholdstilladelse","a residence permit"],["en blanket","a form"],["bureaukrati","bureaucracy"],["digital post","digital mail"],["en ansøgning","an application"]],[["Hvad var nemt ved at flytte hertil?","What was easy about moving here?"],["Hvilke råd ville du give en nytilflytter?","What advice would you give a newcomer?"]],["Forklar ét dansk system for en, der lige er flyttet hertil.","Explain one Danish system to someone who just moved here."]],
+["Kendte danskere","Famous Danes",[["Jeg har hørt om H.C. Andersen.","I have heard about H.C. Andersen."],["Jeg kender LEGO og Carlsberg.","I know LEGO and Carlsberg."],["Jeg kender ikke så mange endnu.","I don't know that many yet."]],[["kendt","famous"],["en berømthed","a celebrity"],["en forfatter","an author"],["et eventyr","a fairy tale"],["en opfinder","an inventor"],["en kunstner","an artist"],["en virksomhed","a company"],["et mærke","a brand"],["en skuespiller","an actor"],["en arkitekt","an architect"]],[["Hvem er kendt i dit land?","Who is famous in your country?"],["Hvilket eventyr kender du?","Which fairy tale do you know?"]],["Fortæl kort et eventyr fra dit land.","Briefly tell a fairy tale from your country."]],
+["Bagning og kage","Baking and cake",[["Jeg bager gerne i weekenden.","I like baking at the weekend."],["Jeg køber helst kage hos bageren.","I prefer buying cake at the bakery."],["Jeg bager kun til fødselsdage.","I only bake for birthdays."]],[["mel","flour"],["gær","yeast"],["en dej","a dough"],["fløde","cream"],["chokolade","chocolate"],["et wienerbrød","a Danish pastry"],["en lagkage","a layer cake"],["en bager","a baker"],["at bage","to bake"],["at hæve","to rise"]],[["Hvad er din yndlingskage?","What is your favourite cake?"],["Hvad bager man til fødselsdage i dit land?","What do people bake for birthdays in your country?"]],["Forklar, hvordan man bager din yndlingskage.","Explain how to bake your favourite cake."]],
+["Vegetarisk eller kød","Vegetarian or meat",[["Jeg spiser både kød og grønt.","I eat both meat and vegetables."],["Jeg prøver at spise mindre kød.","I try to eat less meat."],["Jeg er vegetar, fordi …","I'm a vegetarian because …"]],[["en vegetar","a vegetarian"],["vegansk","vegan"],["bønner","beans"],["linser","lentils"],["tofu","tofu"],["protein","protein"],["svinekød","pork"],["oksekød","beef"],["fjerkræ","poultry"],["at undvære","to do without"]],[["Hvad er svært ved at være vegetar i Danmark?","What is hard about being vegetarian in Denmark?"],["Hvilken vegetarret kan du anbefale?","Which vegetarian dish can you recommend?"]],["Overbevis din makker om at prøve en vegetarisk middag.","Convince your partner to try a vegetarian dinner."]],
+["Drikkevarer","Drinks",[["Jeg drikker meget vand.","I drink a lot of water."],["Jeg drikker tre kopper kaffe.","I drink three cups of coffee."],["Jeg drikker sjældent sodavand.","I rarely drink soda."]],[["vand","water"],["øl","beer"],["vin","wine"],["sodavand","soda"],["saft","cordial"],["mælk","milk"],["et glas","a glass"],["tørstig","thirsty"],["at skåle","to toast"],["skål","cheers"]],[["Hvad drikker man til en dansk fest?","What do people drink at a Danish party?"],["Hvad siger man, når man skåler, i dit land?","What do you say when you toast in your country?"]],["Hold en lille skåltale på dansk.","Give a small toast in Danish."]]
 ],
 3:[
 ["Hvad nu hvis …","What if …",[["Jeg ville rejse rundt i verden.","I would travel around the world."],["Hvis jeg kunne, ville jeg …","If I could, I would …"],["Så ville jeg nok …","Then I would probably …"]],[["hvis","if"],["ville","would"],["kunne","could"],["en drøm","a dream"],["en mulighed","a possibility"],["at forestille sig","to imagine"],["et eventyr","an adventure"],["held","luck"],["en chance","a chance"],["en fantasi","a fantasy"]],[["Hvad ville du have gjort anderledes?","What would you have done differently?"],["Hvor ville du helst bo?","Where would you rather live?"]],["Hold “hvis … ville” i gang i tre runder.","Keep “hvis … ville” going for three rounds."]],
@@ -206,7 +286,15 @@ const CARDS={
 ["Fremtidens job","Jobs of the future",[["Jeg tror, det vil ændre sig meget.","I think it will change a lot."],["Måske overtager maskiner nogle opgaver.","Maybe machines will take over some tasks."],["Det afhænger af, hvordan teknologien udvikler sig.","It depends on how technology develops."]],[["automatisering","automation"],["arbejdsmarkedet","the labour market"],["at omskole sig","to retrain"],["en efteruddannelse","further education"],["en robot","a robot"],["at udvikle","to develop"],["en trussel","a threat"],["et behov","a need"],["en færdighed","a skill"],["at erstatte","to replace"]],[["Hvilke nye jobs tror du kommer?","Which new jobs do you think will appear?"],["Hvad vil du gøre for at holde dig opdateret?","What will you do to stay up to date?"]],["Forudsig tre jobs i fremtiden.","Predict three jobs of the future."]],
 ["Madspild","Food waste",[["Jeg planlægger mine indkøb.","I plan my shopping."],["Jeg bruger rester.","I use leftovers."],["Jeg smider desværre for meget ud.","Unfortunately I throw away too much."]],[["madspild","food waste"],["at smide ud","to throw away"],["holdbarhed","shelf life"],["en dato","a date"],["at fryse","to freeze"],["at dele","to share"],["en madkasse","a lunchbox"],["overskudsmad","surplus food"],["at spare","to save"],["at kompostere","to compost"]],[["Hvad smider du mest ud?","What do you throw away the most?"],["Skal butikker give overskudsmad væk?","Should shops give away surplus food?"]],["Planlæg et måltid kun med rester.","Plan a meal using only leftovers."]],
 ["Uden for komfortzonen","Outside your comfort zone",[["Sidste måned prøvede jeg at …","Last month I tried to …"],["Det var skræmmende, men jeg lærte meget.","It was scary, but I learned a lot."],["Jeg synes, man vokser af det.","I think you grow from it."]],[["en komfortzone","a comfort zone"],["mod","courage"],["at vokse","to grow"],["en udfordring","a challenge"],["at turde","to dare"],["stolthed","pride"],["at fejle","to fail"],["en erfaring","an experience"],["at overvinde","to overcome"],["nervøs","nervous"]],[["Hvad var det sværeste ved at flytte til Danmark?","What was the hardest thing about moving to Denmark?"],["Hvilket råd ville du give dig selv for fem år siden?","What advice would you give yourself five years ago?"]],["Fortæl om en gang, du gjorde noget, der skræmte dig.","Tell about a time you did something that scared you."]],
-["Uskrevne regler","Unwritten rules",[["Man tager sine sko af, når man kommer hjem til nogen.","You take your shoes off when you visit someone's home."],["Man tager et nummer i køen.","You take a number in the queue."],["Man kommer til tiden.","You arrive on time."]],[["en norm","a norm"],["en uskreven regel","an unwritten rule"],["en kø","a queue"],["janteloven","the Law of Jante"],["at tage hensyn","to show consideration"],["at skille sig ud","to stand out"],["beskedenhed","modesty"],["at komme til tiden","to be on time"],["en vane","a habit"],["at passe ind","to fit in"]],[["Hvad har overrasket dig mest?","What has surprised you most?"],["Hvilke regler har I i dit land, som danskere ikke kender?","Which rules do you have in your country that Danes don't know?"]],["Forklar janteloven med dine egne ord.","Explain the Law of Jante in your own words."]]
+["Uskrevne regler","Unwritten rules",[["Man tager sine sko af, når man kommer hjem til nogen.","You take your shoes off when you visit someone's home."],["Man tager et nummer i køen.","You take a number in the queue."],["Man kommer til tiden.","You arrive on time."]],[["en norm","a norm"],["en uskreven regel","an unwritten rule"],["en kø","a queue"],["janteloven","the Law of Jante"],["at tage hensyn","to show consideration"],["at skille sig ud","to stand out"],["beskedenhed","modesty"],["at komme til tiden","to be on time"],["en vane","a habit"],["at passe ind","to fit in"]],[["Hvad har overrasket dig mest?","What has surprised you most?"],["Hvilke regler har I i dit land, som danskere ikke kender?","Which rules do you have in your country that Danes don't know?"]],["Forklar janteloven med dine egne ord.","Explain the Law of Jante in your own words."]],
+["Dansk madkultur","Danish food culture",[["Jeg tror, det er rugbrød og smørrebrød.","I think it's rye bread and smørrebrød."],["Det er meget kød og kartofler.","It's a lot of meat and potatoes."],["Jeg har prøvet stegt flæsk med persillesovs.","I have tried fried pork with parsley sauce."]],[["smørrebrød","open sandwich"],["rugbrød","rye bread"],["flæskesteg","roast pork"],["frikadeller","meatballs"],["leverpostej","liver pâté"],["sild","herring"],["persillesovs","parsley sauce"],["kartofler","potatoes"],["en delikatesse","a delicacy"],["en madtradition","a food tradition"]],[["Hvilken dansk ret kan du bedst lide?","Which Danish dish do you like best?"],["Hvad savner du fra din egen madkultur?","What do you miss from your own food culture?"]],["Beskriv en dansk ret, du har prøvet.","Describe a Danish dish you have tried."]],
+["Bæredygtig mad","Sustainable food",[["Det er vigtigt for mig, at maden er økologisk.","It's important to me that the food is organic."],["Jeg køber gerne lokale varer.","I gladly buy local products."],["Jeg tænker mest på prisen.","I mostly think about the price."]],[["økologisk","organic"],["lokal","local"],["sæson","season"],["en producent","a producer"],["en landmand","a farmer"],["dyrevelfærd","animal welfare"],["import","imports"],["en fødevare","a food product"],["klimaaftryk","carbon footprint"],["bæredygtig","sustainable"]],[["Betaler du gerne mere for økologi?","Do you gladly pay more for organic?"],["Hvad ved du om fødevarer i dit land?","What do you know about food in your country?"]],["Argumenter for eller imod at betale mere for økologi.","Argue for or against paying more for organic food."]],
+["Fælles måltider","Shared meals",[["Det er en god måde at være sammen på.","It's a good way to be together."],["Jeg spiser ofte alene, men jeg savner selskab.","I often eat alone, but I miss company."],["Vi spiser sammen hver søndag.","We eat together every Sunday."]],[["et måltid","a meal"],["selskab","company"],["at invitere","to invite"],["gæstfrihed","hospitality"],["en bordskik","a table custom"],["at gå til bords","to sit down to eat"],["mæt","full"],["en gæst","a guest"],["en vært","a host"],["en middag","a dinner"]],[["Hvordan er gæstfrihed i dit land?","What is hospitality like in your country?"],["Hvad ville du servere for en gæst?","What would you serve a guest?"]],["Planlæg en middag for fire gæster sammen.","Plan a dinner for four guests together."]],
+["Madvaner","Eating habits",[["Jeg spiser sundere end før.","I eat healthier than before."],["Jeg spiser mindre sukker.","I eat less sugar."],["Jeg har lært at lave mad selv.","I've learned to cook myself."]],[["madvaner","eating habits"],["sundhed","health"],["sukker","sugar"],["fedt","fat"],["kostråd","dietary advice"],["at undgå","to avoid"],["slik","sweets"],["en fristelse","a temptation"],["med måde","in moderation"],["en kur","a diet plan"]],[["Hvad er din største fristelse?","What is your biggest temptation?"],["Tror du, mad er blevet sundere i Danmark?","Do you think food has become healthier in Denmark?"]],["Giv hinanden tre enkle madtips.","Give each other three simple food tips."]],
+["Rejser og perspektiv","Travel and perspective",[["Man lærer at se tingene på en anden måde.","You learn to see things in a different way."],["Man møder mennesker med andre perspektiver.","You meet people with other perspectives."],["Jeg har lært at være mere åben.","I have learned to be more open."]],[["et perspektiv","a perspective"],["at udforske","to explore"],["en kulturforskel","a cultural difference"],["åbenhed","openness"],["en horisont","a horizon"],["turisme","tourism"],["en rejsekammerat","a travel companion"],["ukendt","unfamiliar"],["et møde","an encounter"],["en oplevelse","an experience"]],[["Hvilket land har ændret dit syn på verden?","Which country changed your view of the world?"],["Er det bedre at rejse alene eller sammen?","Is it better to travel alone or together?"]],["Beskriv en rejse, der ændrede dig.","Describe a trip that changed you."]],
+["Musik og minder","Music and memories",[["Musik fra min barndom betyder meget.","Music from my childhood means a lot."],["Jeg lytter til musik for at slappe af.","I listen to music to relax."],["Jeg er begyndt at lytte til dansk musik.","I have started listening to Danish music."]],[["en sang","a song"],["en tekst","lyrics"],["en melodi","a melody"],["et band","a band"],["et instrument","an instrument"],["en rytme","a rhythm"],["nostalgi","nostalgia"],["en koncert","a concert"],["at synge","to sing"],["en sangerinde","a female singer"]],[["Kender du nogen danske kunstnere?","Do you know any Danish artists?"],["Hvilken sang minder dig om dit hjemland?","Which song reminds you of your home country?"]],["Beskriv en sang uden at sige titlen.","Describe a song without saying the title."]],
+["Frivilligt arbejde","Volunteering",[["Ja, jeg har været frivillig i …","Yes, I have volunteered at …"],["Nej, men jeg overvejer det.","No, but I'm considering it."],["Jeg har ikke tid lige nu.","I don't have time right now."]],[["en frivillig","a volunteer"],["et engagement","a commitment"],["en forening","an association"],["at bidrage","to contribute"],["velgørenhed","charity"],["et fællesskab","a community"],["at hjælpe","to help"],["en indsats","an effort"],["meningsfuld","meaningful"],["en organisation","an organisation"]],[["Hvad kan man få ud af at være frivillig?","What can you get out of volunteering?"],["Hvilken sag brænder du for?","Which cause are you passionate about?"]],["Præsentér en idé til frivilligt arbejde på 30 sekunder.","Present an idea for volunteering in 30 seconds."]],
+["Skærmtid og fritid","Screen time and free time",[["Alt for meget, tror jeg.","Far too much, I think."],["Jeg prøver at holde pause i weekenden.","I try to take a break at the weekend."],["Jeg bruger den mest til at se videoer.","I mostly use it to watch videos."]],[["en pause","a break"],["at scrolle","to scroll"],["en notifikation","a notification"],["afhængig","addicted"],["en vane","a habit"],["at koble fra","to disconnect"],["at slukke","to switch off"],["en digital detox","a digital detox"],["analog","analogue"],["en skærm","a screen"]],[["Hvad laver du i stedet for at scrolle?","What do you do instead of scrolling?"],["Kunne du undvære din telefon i en uge?","Could you do without your phone for a week?"]],["Lav en plan for en aften uden skærme.","Make a plan for a screen-free evening."]]
 ]};
 const OPEN={
 "Præsenter dig selv":["Kan du fortælle lidt om dig selv?","Can you tell me a bit about yourself?"],
@@ -283,18 +371,76 @@ const OPEN={
 "Fremtidens job":["Tror du, dit arbejde stadig findes om ti år?","Do you think your job will still exist in ten years?"],
 "Madspild":["Hvad gør du for at undgå madspild?","What do you do to avoid food waste?"],
 "Uden for komfortzonen":["Hvornår var du sidst uden for din komfortzone?","When were you last outside your comfort zone?"],
-"Uskrevne regler":["Hvilke uskrevne regler har du lagt mærke til i Danmark?","Which unwritten rules have you noticed in Denmark?"]
+"Uskrevne regler":["Hvilke uskrevne regler har du lagt mærke til i Danmark?","Which unwritten rules have you noticed in Denmark?"],
+"Danmark på kortet":["Hvilke danske byer kender du?","Which Danish cities do you know?"],
+"Jul i Danmark":["Hvad ved du om jul i Danmark?","What do you know about Christmas in Denmark?"],
+"Hygge":["Hvad er hygge for dig?","What is hygge for you?"],
+"Danske navne":["Hvilke danske navne kender du?","Which Danish names do you know?"],
+"Dannebrog":["Hvad ved du om det danske flag?","What do you know about the Danish flag?"],
+"Natur og friluftsliv":["Hvor tager du hen for at være i naturen?","Where do you go to be in nature?"],
+"Nyt i Danmark":["Hvad var det mest forvirrende ved at flytte til Danmark?","What was the most confusing thing about moving to Denmark?"],
+"Kendte danskere":["Kender du nogen kendte danskere?","Do you know any famous Danes?"],
+"Bagning og kage":["Bager du, eller køber du din kage?","Do you bake, or do you buy your cake?"],
+"Vegetarisk eller kød":["Spiser du kød, eller er du vegetar?","Do you eat meat or are you a vegetarian?"],
+"Drikkevarer":["Hvad drikker du i løbet af en dag?","What do you drink during a day?"],
+"Dansk madkultur":["Hvad er typisk dansk mad, tror du?","What do you think is typical Danish food?"],
+"Bæredygtig mad":["Hvor vigtigt er det for dig, hvor din mad kommer fra?","How important is it to you where your food comes from?"],
+"Fælles måltider":["Hvad betyder fælles måltider for dig?","What do shared meals mean to you?"],
+"Madvaner":["Hvordan har dine madvaner ændret sig?","How have your eating habits changed?"],
+"Rejser og perspektiv":["Hvad lærer man af at rejse?","What do you learn from travelling?"],
+"Musik og minder":["Hvilken musik betyder mest for dig?","Which music means the most to you?"],
+"Frivilligt arbejde":["Har du nogensinde været frivillig?","Have you ever volunteered?"],
+"Skærmtid og fritid":["Hvor meget tid bruger du på din telefon i din fritid?","How much time do you spend on your phone in your free time?"]
 };
-let level=null,deck=[],shown=null;
+
+const TOPICS=[["intro","Introduce yourself"],["everyday","Everyday life"],["food","Food &amp; drink"],["free","Free time"],["dk","Denmark &amp; society"]];
+const ICON={
+intro:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
+everyday:'<circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+food:'<path d="M7 3v6a2 2 0 0 0 4 0V3M9 11v10M17 21V3c-2.2 1.3-3.5 3.6-3.5 7H17"/>',
+free:'<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
+dk:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.6 5.3 3.6 8.5S14.4 18 12 20.5c-2.4-2.5-3.6-5.3-3.6-8.5S9.6 6 12 3.5z"/>'};
+const GROUPS={
+intro:["Præsenter dig selv","Familie","Hvordan har du det?","Fødselsdag","Hilsner og høflighed","Mine sprog","Hjemland og Danmark","Skole og barndom","Mål og vaner","Venner og fællesskab","Sprog og identitet","Uden for komfortzonen","Mental velvære","Integration","Fællesskab i en ny by","Hvad nu hvis …","Fortæl en historie","Fremtiden"],
+everyday:["Min dag","Vejret","I byen","Tid og klokken","Mit værelse","Når du er syg","Telefon og beskeder","Ugens dage","Tøj","At lære dansk","Arbejde","Bolig","Meninger","By eller land","Penge og priser","Cykling i København","Søvn","Mit nabolag","Aftaler og planer","Uddannelse og karriere","Arbejdsliv og balance","Teknologi og AI","Bevidst forbrug","Boligmarkedet","Fremtidens job"],
+food:["Mad og drikke","Indkøb","Kaffe og café","Morgenmad","På restaurant","Mad fra mit land","Aftensmad","Bagning og kage","Vegetarisk eller kød","Drikkevarer","Madspild","Dansk madkultur","Bæredygtig mad","Fælles måltider","Madvaner"],
+free:["Weekenden","Sport","Om sommeren","Dyr","Farver","Fritid og hobbyer","Rejser","Ferie","Film, serier og musik","Bøger","Humor","Sundhed og motion","Kunst og kultur","Rejser og perspektiv","Musik og minder","Frivilligt arbejde","Skærmtid og fritid"],
+dk:["Danmark på kortet","Jul i Danmark","Hygge","Danske navne","Dannebrog","Danske traditioner","Genbrug og pant","Natur og friluftsliv","Nyt i Danmark","Kendte danskere","Danmark og danskere","Klima og bæredygtighed","Nyheder og samfund","Velfærd og skat","Dilemmaer","Lykke og livskvalitet","Danmarks historie","Danske ordsprog","Uskrevne regler"]};
+const TOPIC_OF={};Object.entries(GROUPS).forEach(([k,v])=>v.forEach(n=>TOPIC_OF[n]=k));
 const $=id=>document.getElementById(id);
-const seg=$("seg");
-Object.entries(LEVELS).forEach(([k,n])=>{const b=document.createElement("button");b.className="lv";b.innerHTML=`<span class="lv-name">${n}</span><span class="en lv-en">${LV_EN[k]}</span><span class="radio" aria-hidden="true"></span>`;b.dataset.l=k;b.setAttribute("aria-pressed","false");b.onclick=()=>setLevel(+k);seg.appendChild(b)});
 const pair=([d,e])=>`<span>${d}</span> <span class="en">– ${e}</span>`;
-function setLevel(l){level=l;document.body.dataset.level=l;deck=[];seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.l===l)));draw()}
-function draw(){
-  if(!level)return setLevel(1);
-  if(!deck.length){deck=CARDS[level].map((_,i)=>i).sort(()=>Math.random()-.5);if(deck[0]===shown&&deck.length>1)deck.push(deck.shift())}
-  shown=deck.shift();const c=CARDS[level][shown];
+let level=1,topic="intro";const decks={};
+let ended=null;
+function buildLevels(box){Object.entries(LEVELS).forEach(([k,n])=>{const b=document.createElement("button");b.type="button";b.className="opt lv";b.dataset.l=k;b.innerHTML=`<span class="ring" aria-hidden="true"></span><span class="lv-name">${n}</span><span class="lv-en">${LV_EN[k]}</span>`;b.onclick=()=>pick(+k,topic);box.appendChild(b)})}
+function buildTopics(box){TOPICS.forEach(([id,name])=>{const b=document.createElement("button");b.type="button";b.className="opt tp";b.dataset.t=id;b.innerHTML=`<span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[id]}</svg></span><span class="tp-name">${name}</span><span class="ring" aria-hidden="true"></span>`;b.onclick=()=>pick(level,id);box.appendChild(b)})}
+buildLevels($("levels"));buildTopics($("topics"));
+function pick(l,t){level=l;topic=t;document.body.dataset.level=l;
+  document.querySelectorAll(".lv").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.l===level)));
+  document.querySelectorAll(".tp").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===topic)));
+  $("lvpill").textContent=`Level ${level}: ${LEVELS[level]}`}
+const SHUFFLE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
+const poolOf=()=>CARDS[level].filter(c=>TOPIC_OF[c[0]]===topic);
+const deckOf=()=>decks[level+topic]||(decks[level+topic]={q:[],last:-1,seen:0});
+const isDone=()=>deckOf().seen>=poolOf().length;
+function reveal(){const top=$("card").getBoundingClientRect().top;
+  if(top<0)window.scrollTo({top:window.scrollY+top-12,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function end(){
+  $("s2").classList.add("ended");ended={level,topic};
+  $("card").innerHTML=`<div class="end-box"><div class="end-title">Tillykke!</div><p class="end-msg">You’ve been through every card in this level and topic. Well done!</p></div>
+  <div class="step"><b>1</b><h2>Choose a level</h2></div><div class="levels" id="elevels" role="group" aria-label="Level"></div>
+  <div class="step"><b>2</b><h2>Choose a topic</h2></div><div class="topics" id="etopics" role="group" aria-label="Topic"></div>`;
+  buildLevels($("elevels"));buildTopics($("etopics"));pick(level,topic);
+  $("prog").style.width="100%";
+  const k=$("card");k.classList.remove("pop");void k.offsetWidth;k.classList.add("pop");
+}
+function draw(restart){
+  const pool=poolOf(),d=deckOf();
+  if(restart){d.q=[];d.seen=0}
+  if(d.seen>=pool.length)return end();
+  $("s2").classList.remove("ended");
+  if(!d.q.length){d.q=pool.map((_,i)=>i).sort(()=>Math.random()-.5);if(d.q[0]===d.last&&d.q.length>1)d.q.push(d.q.shift())}
+  const i=d.q.shift();d.last=i;d.seen++;
+  const c=pool[i];
   $("card").innerHTML=`<div class="topic">${c[0]}</div><div class="en topic-en">${c[1]}</div>
   <div class="q"><div class="qd">${OPEN[c[0]][0]}</div><div class="en">${OPEN[c[0]][1]}</div></div>
   <h3>Answer with</h3><ul>${c[2].map(p=>`<li>${pair(p)}</li>`).join("")}</ul>
@@ -303,15 +449,22 @@ function draw(){
   <details><summary>Keep it going <small>${c[4].length}</small></summary><div class="dbody"><ul>${c[4].map(p=>`<li>${pair(p)}</li>`).join("")}</ul></div></details>
   <details><summary>Challenge</summary><div class="dbody">${pair(c[5])}</div></details>
   </div>`;
-  $("count").textContent=`${CARDS[level].length-deck.length} of ${CARDS[level].length} cards drawn`;
-  $("prog").style.width=((CARDS[level].length-deck.length)/CARDS[level].length*100)+"%";
+  $("lvpill").textContent=`Level ${level}: ${LEVELS[level]}`;
+  $("prog").style.width=(d.seen/pool.length*100)+"%";
   const k=$("card");k.classList.remove("pop");void k.offsetWidth;k.classList.add("pop");
-  const top=k.getBoundingClientRect().top;
-  if(top<0)window.scrollTo({top:window.scrollY+top-12,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
 }
-$("per").textContent=`${CARDS[1].length} cards per level`;
-$("draw").onclick=draw;
+function show(n){$("s1").hidden=n!==1;$("s2").hidden=n!==2;$("s3").hidden=n!==3;document.querySelector("main").classList.toggle("about",n===3);window.scrollTo(0,0);$("s"+n).focus({preventScroll:true})}
+function goHome(){if(history.state&&history.state.s>1)history.back();else show(1)}
+$("go").onclick=()=>{draw(isDone());show(2);try{history.pushState({s:2},"")}catch(e){}};
+$("startdraw").onclick=()=>{draw(isDone());reveal()};
+$("again").onclick=()=>{draw();reveal()};
+$("close").onclick=goHome;$("closeAbout").onclick=goHome;
+$("about").onclick=()=>{show(3);try{history.pushState({s:3},"")}catch(e){}};
+addEventListener("popstate",e=>show(e.state&&e.state.s>1?e.state.s:1));
+try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+document.querySelectorAll(".logo").forEach(b=>b.onclick=()=>{if(!$("s1").hidden)window.scrollTo({top:0,behavior:"smooth"});else goHome()});
 $("en").onchange=e=>document.body.classList.toggle("hide-en",!e.target.checked);
+pick(1,"intro");
 </script>
 </body>
 </html>
